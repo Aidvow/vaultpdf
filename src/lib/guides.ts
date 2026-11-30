@@ -356,6 +356,75 @@ export const GUIDES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "how-to-split-and-extract-pdf-pages-privately-without-uploading",
+    title:
+      "How to Split a PDF and Extract Specific Pages Privately Without Cloud Uploads",
+    excerpt:
+      "Need just the signed page of a lease, a single invoice from a batch export, or one chapter of a manual? Learn how to extract PDF page ranges or split every page locally without uploading confidential files.",
+    publishedAt: "2026-11-30",
+    readTime: "6 min read",
+    category: "How-To Guides",
+    relatedToolSlug: "split-pdf",
+    sections: [
+      {
+        heading: "Why extracting only the pages you need is faster and safer",
+        paragraphs: [
+          "Most everyday document tasks do not require an entire 60-page PDF. A mortgage lender may ask only for the two pages of your monthly bank statement showing payroll deposits. A landlord or HR department may need just the signed execution page of a residential lease or NDA. Across the US and Europe, bookkeepers and freelancers routinely receive batch accounting exports containing dozens of client invoices bundled inside a single PDF.",
+          "Sending an oversized multi-page document creates two avoidable problems. First, it wastes the recipient's time scrolling through irrelevant annexes. Second, it violates basic confidentiality and GDPR data-minimization principles by exposing bank balances, unrelated client names, or internal contract terms that the other party never asked to see. Yet uploading a sensitive financial or legal packet to an ad-supported cloud PDF splitter just to pull out page 14 trades one privacy risk for another.",
+        ],
+      },
+      {
+        heading: "Why browser-based 'Print to PDF' often breaks large documents",
+        paragraphs: [
+          "Many people try to work around cloud upload sites by opening a PDF in Chrome, Edge, or macOS Preview and choosing 'Print to PDF' (or 'Save as PDF') for a custom page range. While that trick stays offline, virtual printer drivers re-render pages through a print pipeline rather than copying the underlying PDF page structure.",
+        ],
+        bullets: [
+          "Broken links and forms: Re-printing a PDF flattens interactive checkboxes, table-of-contents links, and clickable email or web URLs into static shapes.",
+          "Unexpected margin clipping: Printing an international A4 document through a US Letter virtual printer—or vice versa—can shrink text or crop footer page numbers.",
+          "No batch splitting: If you need to separate a 25-page invoice export into 25 individual files, virtual printing forces you to repeat the print dialog 25 times manually.",
+          "Bloated file sizes: Virtual printers frequently re-encode embedded fonts and high-resolution images, turning a crisp 400 KB vector statement into a multi-megabyte file.",
+        ],
+      },
+      {
+        heading:
+          "How to extract page ranges or split every page locally in your browser",
+        paragraphs: [
+          "Client-side PDF splitting solves both problems: it copies original page objects directly inside your browser's local memory while leaving zero bytes on external servers. Using VaultPDF's Split & Extract PDF Pages tool, you can isolate exact pages or burst an entire packet into separate files in under a minute:",
+        ],
+        bullets: [
+          "Step 1 — Load your PDF locally: Drag and drop your document into the Split PDF workspace. Your browser inspects the file in local RAM and immediately displays the total page count and file size—even if you are working offline on a plane or train.",
+          "Step 2 — Pick your extraction mode: Choose 'Extract Custom Page Ranges' when you want selected pages combined into one clean PDF, or switch to 'Split Every Page (ZIP)' to turn every single page into its own numbered PDF.",
+          "Step 3 — Enter clean 1-indexed ranges: Separate single pages and inclusive ranges with commas, such as '1-3, 5, 12-14'. Quick preset buttons also let you select the first page only, the last page only (ideal for signature blocks), or all odd-numbered pages in one click.",
+          "Step 4 — Download crisp output: Click Extract & Download PDF (or Download All Pages as a ZIP archive). VaultPDF creates a brand-new '-extracted.pdf' or '-all-pages.zip' file directly on your device while leaving your original document untouched.",
+        ],
+      },
+      {
+        heading: "Real-world workflows where private PDF splitting saves hours",
+        paragraphs: [
+          "Once you stop thinking of PDFs as locked paper printouts and start treating them as modular page containers, everyday administrative workflows become dramatically cleaner and faster.",
+        ],
+        bullets: [
+          "Contract & NDA execution: Pull only the final signature page from a 40-page Master Services Agreement when a compliance portal asks for proof of signing.",
+          "Monthly expense & invoice sorting: Burst a combined 30-page supplier billing PDF into individual numbered PDFs (-page-01.pdf, -page-02.pdf) for Xero, QuickBooks, or DATEV bookkeeping.",
+          "Mortgage, visa, and university applications: Extract relevant pay stubs or single academic transcript pages without exposing unrelated tax schedules.",
+          "Study packets & manuals: Pull just the two chapters or wiring diagrams you need from a 300-page textbook or equipment manual before printing.",
+        ],
+      },
+      {
+        heading: "Pre-send privacy checklist after splitting your PDF",
+        paragraphs: [
+          "Before emailing or uploading your newly extracted pages to a client, recruiter, or government portal, run a quick 30-second verification:",
+        ],
+        bullets: [
+          "Open the extracted PDF locally to confirm the exact pages, orientation, and vector text sharpness are intact.",
+          "Rename the file clearly (for example, 'Acme-NDA-Signature-Page-2026.pdf') so reviewers recognize it immediately.",
+          "If the original PDF came from Microsoft Word or a corporate template, run the extracted file through Strip Metadata to ensure hidden Author, Title, or revision timestamps are cleared.",
+          "Note that VaultPDF processes standard unencrypted PDFs; if a bank statement requires a password to open, unlock a local copy using your native PDF viewer before splitting.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
