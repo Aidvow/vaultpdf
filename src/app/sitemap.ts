@@ -3,7 +3,7 @@ import { GUIDES, SITE_CONFIG, TOOLS } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
-  const lastUpdated = new Date("2026-11-25");
+  const lastUpdated = new Date("2026-12-04");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -16,7 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/guides`,
       lastModified: lastUpdated,
       changeFrequency: "weekly",
-      priority: 0.8,
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/reference/pdf-paper-sizes`,
+      lastModified: lastUpdated,
+      changeFrequency: "monthly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
@@ -53,9 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
     url: `${baseUrl}/guides/${guide.slug}`,
-    lastModified: new Date(guide.publishedAt),
+    lastModified: new Date(guide.updatedAt),
     changeFrequency: "monthly",
-    priority: 0.75,
+    priority: 0.8,
   }));
 
   return [...staticRoutes, ...toolRoutes, ...guideRoutes];

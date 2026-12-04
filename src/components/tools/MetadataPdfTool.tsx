@@ -12,7 +12,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { downloadBytes, formatBytes, stripExtension } from "@/lib/pdf-utils";
+import {
+  createSamplePdfFile,
+  downloadBytes,
+  formatBytes,
+  stripExtension,
+} from "@/lib/pdf-utils";
 
 interface MetadataField {
   label: string;
@@ -146,6 +151,14 @@ export function MetadataPdfTool() {
         }
         hint="Audit resumes, legal filings, and proposals before sharing externally"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile(
+            "Sample-Resume-With-Metadata.pdf",
+            "standard"
+          );
+          await handleSelect([sample]);
+        }}
+        sampleLabel="Try with a sample PDF containing hidden metadata"
       />
 
       {error && (

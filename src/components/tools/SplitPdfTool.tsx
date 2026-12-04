@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
 import {
+  createSamplePdfFile,
   downloadBytes,
   formatBytes,
   parsePageRanges,
@@ -117,6 +118,10 @@ export function SplitPdfTool() {
         }
         hint="Single PDF document · Processed strictly inside your browser"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile();
+          await handleSelect([sample]);
+        }}
       />
 
       {error && (

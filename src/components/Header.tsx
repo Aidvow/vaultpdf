@@ -102,6 +102,17 @@ export function Header() {
           </Link>
 
           <Link
+            href="/reference/pdf-paper-sizes"
+            className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+              pathname.startsWith("/reference")
+                ? "bg-slate-100 text-slate-900"
+                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+            }`}
+          >
+            Paper Sizes
+          </Link>
+
+          <Link
             href="/about"
             className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
               pathname === "/about"
@@ -174,6 +185,13 @@ export function Header() {
                 className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Guides
+              </Link>
+              <Link
+                href="/reference/pdf-paper-sizes"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Paper Sizes
               </Link>
               <Link
                 href="/about"

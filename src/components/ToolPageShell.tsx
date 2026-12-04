@@ -6,8 +6,11 @@ import {
   CheckCircle2,
   ArrowRight,
   HelpCircle,
+  Wrench,
+  BookOpen,
 } from "lucide-react";
 import { SITE_CONFIG, TOOLS, type ToolDefinition } from "@/lib/site";
+import { TOOL_TECHNICAL_DETAILS } from "@/lib/tool-details";
 import { ToolIcon } from "@/components/ToolIcon";
 import { AdSlot } from "@/components/AdSlot";
 
@@ -18,6 +21,7 @@ interface ToolPageShellProps {
 
 export function ToolPageShell({ tool, children }: ToolPageShellProps) {
   const relatedTools = TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 3);
+  const techDetail = TOOL_TECHNICAL_DETAILS[tool.slug];
 
   const webAppSchema = {
     "@context": "https://schema.org",
@@ -187,6 +191,51 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
             </Link>
           </div>
         </div>
+
+        {/* Technical Deep Dive & Troubleshooting (Unique per tool) */}
+        {techDetail && (
+          <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600">
+              <Wrench className="h-3.5 w-3.5" />
+              Under the Hood & Troubleshooting
+            </div>
+            <h2 className="mt-2 text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+              {techDetail.heading}
+            </h2>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              {techDetail.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {techDetail.troubleshooting.map((item) => (
+                <div
+                  key={item.issue}
+                  className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-4"
+                >
+                  <p className="text-xs font-semibold text-slate-900">
+                    Issue: {item.issue}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {item.fix}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 border-t border-slate-100 pt-4">
+              <Link
+                href={`/guides/${techDetail.relatedGuideSlug}`}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-blue-700 hover:text-blue-800 sm:text-sm"
+              >
+                <BookOpen className="h-4 w-4 shrink-0" />
+                Deep-dive guide: {techDetail.relatedGuideTitle}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
 
         {/* FAQ Section */}
         <div className="mt-14 border-t border-slate-200 pt-12">

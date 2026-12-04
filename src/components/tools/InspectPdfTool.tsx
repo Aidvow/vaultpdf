@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { formatBytes } from "@/lib/pdf-utils";
+import { createSamplePdfFile, formatBytes } from "@/lib/pdf-utils";
 
 interface PageMetric {
   pageNumber: number;
@@ -138,6 +138,14 @@ export function InspectPdfTool() {
         }
         hint="Detects A4 vs. US Letter, mixed orientations, rotation flags, and metadata locally"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile(
+            "Sample-Mixed-A4-Letter.pdf",
+            "standard"
+          );
+          await handleSelect([sample]);
+        }}
+        sampleLabel="Try with a sample A4 + US Letter mixed PDF"
       />
 
       {error && (

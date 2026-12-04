@@ -60,10 +60,18 @@ export function Footer() {
                   href="/guides"
                   className="text-sm text-slate-600 transition-colors hover:text-slate-900"
                 >
-                  All Guides
+                  All Guides ({GUIDES.length})
                 </Link>
               </li>
-              {GUIDES.slice(0, 5).map((guide) => (
+              <li>
+                <Link
+                  href="/reference/pdf-paper-sizes"
+                  className="text-sm text-slate-600 transition-colors hover:text-slate-900"
+                >
+                  PDF Paper Sizes & DPI Chart
+                </Link>
+              </li>
+              {GUIDES.slice(0, 4).map((guide) => (
                 <li key={guide.slug}>
                   <Link
                     href={`/guides/${guide.slug}`}

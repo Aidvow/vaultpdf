@@ -13,7 +13,11 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { downloadBytes, formatBytes } from "@/lib/pdf-utils";
+import {
+  createSamplePdfFile,
+  downloadBytes,
+  formatBytes,
+} from "@/lib/pdf-utils";
 
 interface LoadedPdf {
   id: string;
@@ -132,6 +136,14 @@ export function MergePdfTool() {
         }
         hint="Select two or more .pdf files — order can be adjusted below"
         onFilesSelected={handleAddFiles}
+        onLoadSample={async () => {
+          const [f1, f2] = await Promise.all([
+            createSamplePdfFile("Sample-Contract-Part1.pdf", "standard"),
+            createSamplePdfFile("Sample-Appendix-Part2.pdf", "secondary"),
+          ]);
+          await handleAddFiles([f1, f2]);
+        }}
+        sampleLabel="Try with 2 generated sample PDFs"
       />
 
       {error && (

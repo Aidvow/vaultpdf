@@ -16,7 +16,12 @@ import {
   FileText,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { downloadBytes, formatBytes, stripExtension } from "@/lib/pdf-utils";
+import {
+  createSamplePdfFile,
+  downloadBytes,
+  formatBytes,
+  stripExtension,
+} from "@/lib/pdf-utils";
 
 interface PageItem {
   id: string;
@@ -161,6 +166,10 @@ export function OrganizePdfTool() {
         }
         hint="Fix sideways scans or remove blank pages cleanly in your browser"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile();
+          await handleSelect([sample]);
+        }}
       />
 
       {error && (

@@ -12,7 +12,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { downloadBytes, formatBytes, stripExtension } from "@/lib/pdf-utils";
+import {
+  createSamplePdfFile,
+  downloadBytes,
+  formatBytes,
+  stripExtension,
+} from "@/lib/pdf-utils";
 
 interface PageEntry {
   index: number; // 0-based
@@ -151,6 +156,10 @@ export function DeletePdfPagesTool() {
         }
         hint="Click any page tile below to mark it for deletion — zero server uploads"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile();
+          await handleSelect([sample]);
+        }}
       />
 
       {error && (

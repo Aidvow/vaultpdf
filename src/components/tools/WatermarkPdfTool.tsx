@@ -10,7 +10,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { FileDropzone } from "@/components/FileDropzone";
-import { downloadBytes, formatBytes, stripExtension } from "@/lib/pdf-utils";
+import {
+  createSamplePdfFile,
+  downloadBytes,
+  formatBytes,
+  stripExtension,
+} from "@/lib/pdf-utils";
 
 type InkColor = "slate" | "crimson" | "indigo";
 type FooterFormat = "none" | "page-of" | "slash";
@@ -148,6 +153,10 @@ export function WatermarkPdfTool() {
         }
         hint="Ideal for CONFIDENTIAL drafts, ID copies, contracts, and academic manuscripts"
         onFilesSelected={handleSelect}
+        onLoadSample={async () => {
+          const sample = await createSamplePdfFile();
+          await handleSelect([sample]);
+        }}
       />
 
       {error && (
