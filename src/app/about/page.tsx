@@ -11,6 +11,7 @@ import {
   User,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site";
+import { SupportBanner } from "@/components/SupportBanner";
 
 export const metadata: Metadata = {
   title: "About, Editorial Standards & Privacy Architecture",
@@ -180,9 +181,11 @@ export default function AboutPage() {
             Because all PDF computation runs on your local CPU rather than on
             expensive document-processing servers, our infrastructure costs stay
             lean. We keep all eight tools free without forced signups or
-            download watermarks, supported by non-intrusive display advertising
-            placed cleanly outside interactive tool areas.
+            download watermarks, supported by optional community tips on Ko-fi
+            and non-intrusive display advertising placed cleanly outside
+            interactive tool areas.
           </p>
+          <SupportBanner variant="about" />
         </div>
 
         {/* Release Changelog */}

@@ -13,6 +13,7 @@ import { SITE_CONFIG, TOOLS, type ToolDefinition } from "@/lib/site";
 import { TOOL_TECHNICAL_DETAILS } from "@/lib/tool-details";
 import { ToolIcon } from "@/components/ToolIcon";
 import { AdSlot } from "@/components/AdSlot";
+import { SupportBanner } from "@/components/SupportBanner";
 
 interface ToolPageShellProps {
   tool: ToolDefinition;
@@ -120,6 +121,8 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-900/[0.03] sm:p-8">
           {children}
         </div>
+
+        <SupportBanner variant="tool" />
 
         {/* Policy-compliant Ad Slot below workspace (never blocks tool buttons) */}
         <AdSlot format="horizontal" label="Sponsored" />

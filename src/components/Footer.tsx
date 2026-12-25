@@ -122,6 +122,16 @@ export function Footer() {
                   Terms of Service
                 </Link>
               </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.kofiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-medium text-amber-700 transition-colors hover:text-amber-900"
+                >
+                  Support on Ko-fi
+                </a>
+              </li>
             </ul>
           </div>
         </div>
